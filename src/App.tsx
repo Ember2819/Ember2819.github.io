@@ -14,7 +14,7 @@ const Hero = () => (
       drift={0.6}
       fade={0.8}
     />
-    <h1 className="px-6 text-center text-5xl font-semibold tracking-tighter sm:text-7xl md:text-8xl">
+    <h1 className="px-6 text-center text-5xl font-semibold tracking-tighter [text-shadow:0_0_0.5rem_var(--background),0_0_1.5rem_var(--background)] sm:text-7xl md:text-8xl">
       Olen Thompson
     </h1>
   </section>

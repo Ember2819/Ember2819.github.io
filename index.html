@@ -14,8 +14,14 @@
     <script>
       (() => {
         const saved = localStorage.getItem("theme");
-        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", dark);
+        const query = matchMedia("(prefers-color-scheme: dark)");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const apply = (dark) => {
+          document.documentElement.classList.toggle("dark", dark);
+          meta.content = dark ? "#0b0e17" : "#f8fafc";
+        };
+        apply(saved ? saved === "dark" : query.matches);
+        if (!saved) query.addEventListener("change", (e) => apply(e.matches));
       })();
     </script>
   </head>

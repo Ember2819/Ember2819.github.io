@@ -139,7 +139,9 @@
     @apply font-sans;
     }
   :root {
-    --dither-ink: var(--primary);
+    /* Light paper makes the same green read far heavier than it glows on
+       dark, so the light theme draws the foam in a softer mint. */
+    --dither-ink: oklch(0.74 0.12 165);
     --dither-paper: var(--background);
     --dither-cell: 3px;
     --dither-color-blue: oklch(0.56 0.18 248);
