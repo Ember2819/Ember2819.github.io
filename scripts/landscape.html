@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon-tux.svg" />
+    <title>Render the portfolio background</title>
+  </head>
+  <body>
+    <!-- Open /scripts/landscape.html with npm run dev. This page isn't deployed.
+         Convert the download with:
+         magick landscape.png -define webp:lossless=true -quality 100 src/assets/milford-sound.webp -->
+    <p>Photo by <a href="https://unsplash.com/photos/Ajmc8ikrj50">Tom Macret, Milford Sound</a>.</p>
+    <a id="download" download="landscape.png">Preparing print…</a>
+    <canvas width="1280" height="853" style="display: block; max-width: 100%"></canvas>
+    <script type="module">
+      import { ditherImage } from "/src/lib/dither/diffuse.ts";
+
+      const photo = new Image();
+      photo.crossOrigin = "anonymous";
+      photo.src = "https://images.unsplash.com/photo-1793003599718-4f004f6545c2?w=1920&fm=webp&q=90";
+      await photo.decode();
+
+      const canvas = document.querySelector("canvas");
+      const { width, height } = canvas;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(width / photo.width, height / photo.height);
+      ctx.filter = "blur(0.6px) contrast(1.14)";
+      ctx.drawImage(photo, 0, 0);
+      ctx.filter = "none";
+
+      const print = ditherImage(ctx.getImageData(0, 0, width, height), {
+        method: "blue-noise",
+        palette: [[0.05, 0.05, 0.05], [0.44, 0.44, 0.42], [0.94, 0.93, 0.90]],
+      });
+      ctx.putImageData(print, 0, 0);
+
+      // Follow the ridge under the sun in the original photo's coordinates.
+      ctx.clip(new Path2D(`M800 480 H1250 V950 L1144 920 1114 846 1094 806 1068 765
+        1042 739 1010 718 1002 717 986 705 979 704 967 719 950 731 947 737 923 766
+        919 778 908 790 900 792 891 787 877 798 856 797 838 811 800 860 Z`));
+      ctx.beginPath();
+      ctx.arc(1046, 662, 156, 0, Math.PI * 2);
+      const sun = ctx.createLinearGradient(0, 506, 0, 818);
+      sun.addColorStop(0, "rgb(255 92 43 / 98%)");
+      sun.addColorStop(1, "rgb(232 57 17 / 78%)");
+      ctx.fillStyle = sun;
+      ctx.fill();
+
+      const download = document.querySelector("#download");
+      download.href = canvas.toDataURL();
+      download.textContent = "Download print";
+    </script>
+  </body>
+</html>

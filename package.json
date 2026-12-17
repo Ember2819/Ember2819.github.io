@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "sync": "node scripts/sync-pinned.mjs"
+    "sync": "node scripts/sync-projects.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
