@@ -7,7 +7,6 @@
   --mono: "Geist Mono Variable", monospace;
   --background: #edece6;
   --foreground: #151513;
-  --subheading: #35322e;
   --muted: #565551;
   --rule: #cecdc6;
   --accent: #b4340c;
@@ -21,7 +20,6 @@
   color-scheme: dark;
   --background: #10100f;
   --foreground: #f4f3ee;
-  --subheading: #cdccc7;
   --muted: #aaa9a3;
   --rule: #333330;
   --accent: #ff602e;
@@ -44,6 +42,7 @@ a:hover { color: var(--accent); }
 }
 nav {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   padding-block: 2rem;
   gap: clamp(1.5rem, 3vw, 3rem);
@@ -51,10 +50,10 @@ nav {
   font-weight: 500;
   letter-spacing: -.025em;
 }
-.monogram { width: 3.4rem; margin-right: auto; }
 nav a, footer a, .section-heading a { min-height: 44px; }
-.intro { margin-block: auto; padding: 2.5rem 0 7rem; }
 h1 {
+  margin-block: auto;
+  padding-block: 2.5rem 7rem;
   margin-left: -.055em;
   font-size: clamp(min(9.4vw, 5.1rem), 8.55vw, 7.7rem);
   font-weight: 670;
@@ -63,12 +62,6 @@ h1 {
 }
 h1 span { display: block; }
 h1 span::first-letter { letter-spacing: -.028em; }
-.intro p {
-  color: var(--subheading);
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-  letter-spacing: -.02em;
-  margin-top: 1.875rem;
-}
 
 .landscape {
   position: absolute;
@@ -151,10 +144,7 @@ footer { padding: 2rem 0 3.5rem; }
 @media (max-width: 47rem) {
   .hero-content { min-height: clamp(37rem, 127vw, 47rem); }
   nav { padding-block: 1rem; font-size: .94rem; }
-  .monogram { width: 2.7rem; }
-  .intro { padding-block: 2rem 1rem; margin-block: 0; }
-  h1 { font-size: min(17.55vw, 7rem); }
-  .intro p { margin-top: 1.125rem; font-size: 1.0625rem; }
+  h1 { margin-block: 0; padding-block: 2rem 1rem; font-size: min(17.55vw, 7rem); }
   .scene {
     width: clamp(55rem, 209vw, 76rem);
     top: 75%;

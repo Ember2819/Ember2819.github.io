@@ -14,19 +14,10 @@ function Hero() {
       </div>
       <div className="wrap hero-content">
         <nav aria-label="Main">
-          <svg className="monogram" viewBox="0 0 60 32" fill="currentColor" role="img" aria-label="OT">
-            <g transform="translate(9) skewX(-16)">
-              <path fillRule="evenodd" d="M0 15C0 5 5 0 15 0s15 5 15 15v2c0 10-5 15-15 15S0 27 0 17zm10 3c0 4 1 6 5 6s5-2 5-6v-4c0-4-1-6-5-6s-5 2-5 6z" />
-              <path d="M26 1h26v8h-8v22H34V9h-8Z" />
-            </g>
-          </svg>
           <a href="#projects">Projects</a>
           <a href={GITHUB}>GitHub <ArrowUpRight size={17} /></a>
         </nav>
-        <div className="intro">
-          <h1>Olen <span>Thompson</span></h1>
-          <p>I build music apps and Linux tools.</p>
-        </div>
+        <h1>Olen <span>Thompson</span></h1>
       </div>
     </header>
   );
